@@ -206,37 +206,42 @@ function init() {
   const parallaxCurrent = { x: 0, y: 0 };
   let downPos = { x: 0, y: 0 };
   let hoveredLink = null;
-  let lastHoverCheck = 0;
+  let isDragging = false;
 
   window.addEventListener('pointermove', (e) => {
-    const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-    const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
     parallaxTarget.x = nx;
     parallaxTarget.y = ny;
 
-    const now = performance.now();
-    if (interactiveItems.length > 0 && now - lastHoverCheck > 45 && e.pointerType === 'mouse') {
-      lastHoverCheck = now;
-      pointer.set(nx, -ny);
-      raycaster.setFromCamera(pointer, camera);
+    if (isDragging || interactiveItems.length === 0) return;
 
-      let foundHit = false;
-      hoveredLink = null;
-      for (const item of interactiveItems) {
-        if (raycaster.intersectObject(item.object, true).length > 0) {
-          foundHit = true;
-          if (item.type === 'link') {
-            hoveredLink = item.linkBrick;
-          }
-          break;
+    pointer.set(nx, -ny);
+    raycaster.setFromCamera(pointer, camera);
+
+    let foundHit = false;
+    hoveredLink = null;
+    for (const item of interactiveItems) {
+      if (raycaster.intersectObject(item.object, true).length > 0) {
+        foundHit = true;
+        if (item.type === 'link') {
+          hoveredLink = item.linkBrick;
         }
+        break;
       }
-      canvas.classList.toggle('is-interactive', foundHit);
     }
+    canvas.classList.toggle('is-interactive', foundHit);
+    canvas.style.cursor = foundHit ? 'pointer' : '';
   });
 
   canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
     downPos = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
   });
 
   canvas.addEventListener('pointerup', (e) => {
