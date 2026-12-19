@@ -275,7 +275,7 @@ function buildInScenePlinth(maxAnisotropy) {
       ctx.fill();
 
       ctx.fillStyle = '#0a58a8';
-      ctx.font = '800 182px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.font = '800 182px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('in', cx, cy + 8);

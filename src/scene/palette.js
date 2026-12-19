@@ -69,15 +69,7 @@ export const COLORS = {
   cloudWhite: 0xffffff,
   cloudTint: 0xedf6ff,
 
-  // Mini cars & personal Easter eggs (Lyft, Apple, UMD)
+  // Mini cars
   carYellow: 0xf7c948,
-  carTeal: 0x3ab0b8,
   carCoral: 0xef6f6c,
-  carWhite: 0xf8fafc,
-  lyftPink: 0xff00bf,
-  appleSilver: 0xe6e9ee,
-  umdRed: 0xe21833,
-  umdGold: 0xffd200,
-  umdBlack: 0x1e242b,
-  terrapinBronze: 0xb07d3c,
 };
