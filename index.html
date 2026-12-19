@@ -3,70 +3,76 @@
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Brady Law - Software Engineer in San Francisco. Previously at Lyft and Apple.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Brady Law — Software Engineer in San Francisco, CA. Previously at Lyft and Apple.">
+  <meta name="theme-color" content="#7ec4f2">
 
-  <title>Brady Law</title>
+  <title>Brady Law — San Francisco</title>
 
-  <!-- Google Fonts -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='16' rx='3' fill='%23D94E28'/%3E%3Crect x='7' y='6' width='6' height='5' rx='1.5' fill='%23E8643C'/%3E%3Crect x='19' y='6' width='6' height='5' rx='1.5' fill='%23E8643C'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" type="text/css" href="bootstrap/3.3.5/css/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="dist/style/main.css">
+  <!-- Critical CSS for instant sunlit sky on Frame 0 -->
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #5aa5e8 0%, #a8daf9 56%, #fff2df 100%);
+      color: #1a2433;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      transition: opacity 380ms ease-out;
+      touch-action: none;
+    }
+
+    #scene-canvas.is-ready {
+      opacity: 1;
+    }
+  </style>
+
+  <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 
 <body>
-  <!-- Neural Network Background -->
-  <script src="src/js/main.js"></script>
+  <canvas id="scene-canvas"
+    aria-label="Interactive 3D surreal LEGO diorama of San Francisco for Brady Law, featuring the Golden Gate Bridge, Cable Car hill, Painted Ladies, Fisherman's Wharf, and clickable LinkedIn and GitHub LEGO tiles"></canvas>
 
-  <div class="container main-container">
-    <div class="row">
-      <div class="col-md-8 col-md-offset-2">
-        <div class="glass-card text-center">
-          <h1>Brady Law</h1>
-          <p class="subtitle">
-            Software Engineer, previously at
-            <a href="https://lyft.com" target="_blank" rel="noopener noreferrer">Lyft</a> &amp;
-            <a href="https://www.apple.com" target="_blank" rel="noopener noreferrer">Apple</a>
-          </p>
+  <!-- Accessible semantic content (keyboard focusable & fallback when WebGL is unavailable) -->
+  <main class="sr-fallback" id="sr-fallback">
+    <h1>Brady Law</h1>
+    <p>Software Engineer, previously at <a href="https://www.lyft.com" target="_blank" rel="noopener noreferrer">Lyft</a> &amp; <a href="https://www.apple.com" target="_blank" rel="noopener noreferrer">Apple</a>. San Francisco, CA.</p>
+    <nav aria-label="Profiles">
+      <a href="https://www.linkedin.com/pub/brady-law/11/777/ab8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/babldev" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </main>
 
-          <p class="location">San Francisco, CA</p>
-
-          <div class="button-group">
-            <a class="btn btn-custom" href="https://www.linkedin.com/pub/brady-law/11/777/ab8" target="_blank"
-              rel="noopener noreferrer">
-              <!-- Inline custom SVG for LinkedIn -->
-              <svg class="svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              LinkedIn
-            </a>
-            <a class="btn btn-custom" href="https://github.com/babldev" target="_blank" rel="noopener noreferrer">
-              <!-- Inline custom SVG for GitHub -->
-              <svg class="svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                </path>
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-  <script src="bootstrap/3.3.5/js/bootstrap.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

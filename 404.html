@@ -1,60 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Page not found - Brady Law">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Page not found — Brady Law">
+  <meta name="theme-color" content="#7ec4f2">
 
-  <title>404 - Brady Law</title>
+  <title>404 — Brady Law</title>
 
-  <!-- Google Fonts -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='16' rx='3' fill='%23D94E28'/%3E%3Crect x='7' y='6' width='6' height='5' rx='1.5' fill='%23E8643C'/%3E%3Crect x='19' y='6' width='6' height='5' rx='1.5' fill='%23E8643C'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
-  <link rel="stylesheet" type="text/css" href="bootstrap/3.3.5/css/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="dist/style/main.css">
-
-  <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', 'UA-21075353-1', 'auto');
-    ga('send', 'pageview');
-  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
 </head>
-<body>
-  <!-- Neural Network Background -->
-  <script src="src/js/main.js"></script>
 
-  <div class="container main-container">
-    <div class="row">
-      <div class="col-md-8 col-md-offset-2">
-        <div class="glass-card text-center">
-          <h1>404</h1>
-          <p class="subtitle">Page Not Found</p>
-          
-          <p class="location">The page you requested does not exist.</p>
-
-          <div class="button-group">
-            <a class="btn btn-custom" href="/">
-              <!-- Inline custom SVG for Home -->
-              <svg class="svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              Back Home
-            </a>
-          </div>
-        </div>
+<body class="page-404">
+  <main class="not-found-wrap">
+    <div class="identity-card not-found-card">
+      <div class="brick-badge" aria-hidden="true">
+        <span></span><span></span><span></span>
       </div>
+      <h1>404</h1>
+      <p class="bio">Lost in the fog — this page doesn’t exist.</p>
+      <a class="pill-link pill-link-primary" href="./">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Back to San Francisco</span>
+      </a>
     </div>
-  </div>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-  <script src="bootstrap/3.3.5/js/bootstrap.min.js"></script>
+  </main>
 </body>
+
 </html>
